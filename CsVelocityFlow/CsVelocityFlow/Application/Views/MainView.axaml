@@ -8,65 +8,64 @@
              x:Class="CsVelocityFlow.Application.Views.MainView"
              x:DataType="viewModels1:MainViewModel">
     
-                   <!-- CompactPaneLength="{Binding #MenuPanel.Bounds.Width}" -->
-    <DockPanel Background="#F3F4F6">
-        <SplitView IsPaneOpen="{Binding IsMenuOpen}"
-                   DisplayMode="CompactInline"
-                   OpenPaneLength="220"
-                   CompactPaneLength="220"
-                   Background="#F3F4F6"
-                   PaneBackground="#E0E7FF">
-            
-            <SplitView.Pane>
-                <StackPanel Spacing="8" Margin="8,15,8,8" ClipToBounds="False" x:Name="MenuPanel">
-                    <Button Command="{Binding ShowCheckboxViewCommand}"
-                            HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="Left"
-                            Padding="12,10"
-                            Background="#FFFFFF" Foreground="#374151"
-                            CornerRadius="10"
-                            ClipToBounds="False" >
-                        <Button.Styles>
-                            <Style
-                                Selector="Button:pointerover /template/ContentPresenter">
-                                <Setter
-                                    Property="Background" Value="#EEF2F6"/>
-                            </Style>
-                        </Button.Styles>
-                        <StackPanel
-                            Orientation="Horizontal" Spacing="12">
-                            <TextBlock Text=" "
-                                       FontSize="16" VerticalAlignment="Center"/>
-                            <TextBlock Text="Widok Opcji" FontWeight="Medium" VerticalAlignment="Center"/>
+            <DockPanel Background="#F3F4F6">
+                <SplitView IsPaneOpen="{Binding IsMenuOpen}"
+                           DisplayMode="CompactInline"
+                           OpenPaneLength="220"
+                           CompactPaneLength="220"
+                           Background="#F3F4F6"
+                           PaneBackground="#E0E7FF">
+                    
+                    <SplitView.Pane>
+                        <StackPanel Spacing="8" Margin="8,15,8,8" ClipToBounds="False" x:Name="MenuPanel">
+                            <Button Command="{Binding ShowCheckboxViewCommand}"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Left"
+                                    Padding="12,10"
+                                    Background="#FFFFFF" Foreground="#374151"
+                                    CornerRadius="10"
+                                    ClipToBounds="False" >
+                                <Button.Styles>
+                                    <Style
+                                        Selector="Button:pointerover /template/ContentPresenter">
+                                        <Setter
+                                            Property="Background" Value="#EEF2F6"/>
+                                    </Style>
+                                </Button.Styles>
+                                <StackPanel
+                                    Orientation="Horizontal" Spacing="12">
+                                    <TextBlock Text=" "
+                                               FontSize="16" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Widok Opcji" FontWeight="Medium" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Command="{Binding ShowTableViewCommand}"
+                                    HorizontalAlignment="Stretch"
+                                    HorizontalContentAlignment="Left"
+                                    Padding="12,10"
+                                    Background="#FFFFFF" Foreground="#374151"
+                                    CornerRadius="10"
+                                    ClipToBounds="False" >
+                                <Button.Styles>
+                                    <Style
+                                        Selector="Button:pointerover /template/ContentPresenter">
+                                        <Setter
+                                            Property="Background" Value="#EEF2F6"/>
+                                    </Style>
+                                </Button.Styles>
+                                <StackPanel
+                                    Orientation="Horizontal" Spacing="12">
+                                    <TextBlock Text=" "
+                                               FontSize="16" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Widok Tabeli" FontWeight="Medium" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
                         </StackPanel>
-                    </Button>
-                    <Button Command="{Binding ShowTableViewCommand}"
-                            HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="Left"
-                            Padding="12,10"
-                            Background="#FFFFFF" Foreground="#374151"
-                            CornerRadius="10"
-                            ClipToBounds="False" >
-                        <Button.Styles>
-                            <Style
-                                Selector="Button:pointerover /template/ContentPresenter">
-                                <Setter
-                                    Property="Background" Value="#EEF2F6"/>
-                            </Style>
-                        </Button.Styles>
-                        <StackPanel
-                            Orientation="Horizontal" Spacing="12">
-                            <TextBlock Text=" "
-                                       FontSize="16" VerticalAlignment="Center"/>
-                            <TextBlock Text="Widok Tabeli" FontWeight="Medium" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </Button>
-                </StackPanel>
-            </SplitView.Pane>
-            
-            <Grid Background="#F9FAFB">
-                <ContentControl Content="{Binding CurrentView}" Margin="20"/>
-            </Grid>
-        </SplitView>
-    </DockPanel>
+                    </SplitView.Pane>
+                    
+                    <Grid Background="#F9FAFB">
+                        <ContentControl Content="{Binding CurrentView}" Margin="20"/>
+                    </Grid>
+                </SplitView>
+            </DockPanel>
 </UserControl>

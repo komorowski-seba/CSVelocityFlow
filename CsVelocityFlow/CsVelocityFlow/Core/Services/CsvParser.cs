@@ -1,25 +1,15 @@
-﻿using System.Threading.Tasks;
-using Avalonia.Controls;
-using CsVelocityFlow.Core.Interfaces;
+﻿using System.Collections.Generic;
+using System.Threading.Tasks;
 using Avalonia.Platform.Storage;
+using CsVelocityFlow.Core.Interfaces;
 using CsvHelper;
 
 namespace CsVelocityFlow.Core.Services;
 
 public class CsvParser: IParser
 {
-
-    private async Task OpenAndProcessCsvAsync()
+    public async Task OpenAndProcessAsync(IReadOnlyList<IStorageFile> files)
     {
-        var topLevel = TopLevel.GetTopLevel(this);
-        if (topLevel is null) return;
-
-        var files = await topLevel.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
-        {
-            Title = "Wybierz plik CSV",
-            AllowMultiple = false
-        });
-
         if (files.Count >= 1)
         {
             await using var stream = await files[0].OpenReadAsync();

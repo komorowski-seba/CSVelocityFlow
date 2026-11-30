@@ -1,6 +1,7 @@
 using System;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using CsVelocityFlow.Application.Services;
 using CsVelocityFlow.Application.ViewModels;
 using CsVelocityFlow.Application.Views;
 using Microsoft.Extensions.DependencyInjection;
@@ -31,6 +32,7 @@ public class App : Avalonia.Application
             {
                 DataContext = serviceProvider.GetRequiredService<MainViewModel>()
             };
+            services.AddSingleton<IFileService>(new FileService(singleViewPlatform.MainView));
         }
 
         base.OnFrameworkInitializationCompleted();
