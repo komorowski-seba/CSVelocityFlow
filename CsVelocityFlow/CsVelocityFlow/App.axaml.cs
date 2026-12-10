@@ -25,14 +25,14 @@ public class App : Avalonia.Application
         services.AddSingleton(sp => new Lazy<TableViewModel>(sp.GetRequiredService<TableViewModel>));
         services.AddSingleton(sp => new Lazy<CheckboxViewModel>(sp.GetRequiredService<CheckboxViewModel>));
 
-        var serviceProvider = services.BuildServiceProvider();
         if (ApplicationLifetime is ISingleViewApplicationLifetime singleViewPlatform)
         {
-            singleViewPlatform.MainView = new MainView
-            {
-                DataContext = serviceProvider.GetRequiredService<MainViewModel>()
-            };
-            services.AddSingleton<IFileService>(new FileService(singleViewPlatform.MainView));
+            var mainView = new MainView();
+            services.AddSingleton<IFileService>(new FileService(mainView));
+
+            var serviceProvider = services.BuildServiceProvider();
+            mainView.DataContext = serviceProvider.GetRequiredService<MainViewModel>();
+            singleViewPlatform.MainView = mainView;        
         }
 
         base.OnFrameworkInitializationCompleted();
