@@ -12,20 +12,17 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty] private bool _isMenuOpen;
     private readonly TableViewModel _tableViewModel;
     private readonly CheckboxViewModel _checkboxViewModel;
-    private readonly IFileService _fileService;
 
-    public MainViewModel(Lazy<TableViewModel> tableViewModel, Lazy<CheckboxViewModel> checkboxViewModel, IFileService fileService)
+    public MainViewModel(Lazy<TableViewModel> tableViewModel, Lazy<CheckboxViewModel> checkboxViewModel)
     {
         _tableViewModel = tableViewModel.Value;
         _checkboxViewModel = checkboxViewModel.Value;
-        _fileService = fileService;
         ShowTableView();
     }    
     
     [RelayCommand]
-    private async Task ShowTableView()
+    private void ShowTableView()
     {
-        var i = await _fileService.OpenCsvFileAsync();
         CurrentView = _tableViewModel;
     }
 

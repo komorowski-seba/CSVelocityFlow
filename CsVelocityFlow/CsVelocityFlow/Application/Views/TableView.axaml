@@ -24,18 +24,21 @@
         </Style>
     </UserControl.Styles>
 
-    <Grid Margin="24">
-        <StackPanel Spacing="20">
-            <StackPanel Spacing="4">
+    <Grid Margin="24" RowDefinitions="*, Auto">
+        
+        <Grid Grid.Row="0" RowDefinitions="Auto, *" RowSpacing="20">
+            <StackPanel Grid.Row="0" Spacing="4">
                 <TextBlock Text="Przegląd użytkowników" FontSize="22" FontWeight="SemiBold" Foreground="#111827"/>
                 <TextBlock Text="Zarządzaj uprawnieniami i rolami członków zespołu." FontSize="14" Foreground="#6B7280"/>
             </StackPanel>
             
-            <Border CornerRadius="8" 
+            <Border Grid.Row="1"
+                    CornerRadius="8" 
                     BorderThickness="1" 
                     BorderBrush="#E5E7EB" 
                     Background="White" 
-                    ClipToBounds="True">
+                    ClipToBounds="True"
+                    VerticalAlignment="Top">
                 
                 <DataGrid ItemsSource="{Binding Items}" 
                           AutoGenerateColumns="False" 
@@ -79,6 +82,18 @@
                     </DataGrid.Columns>
                 </DataGrid>
             </Border>
-        </StackPanel>
+        </Grid>
+
+        <Button Grid.Row="1"
+                Command="{Binding BrowseFilesCommand}"
+                Content="Dodaj użytkownika"
+                HorizontalAlignment="Left"
+                Margin="0,20,0,0"
+                Padding="16,10"
+                CornerRadius="6"
+                Background="#2563EB"
+                Foreground="White"
+                FontWeight="Medium"/>
+                
     </Grid>
 </UserControl>
